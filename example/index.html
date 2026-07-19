@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Guest Book</title>
+</head>
+<body>
+   
+
+    <div id="main-div">
+        <button onclick="addBox()">addbox</button>
+        <button onclick="removeBox()">removebox</button>
+
+        <div id="container"></div>
+
+        
+    </div>
+
+
+    <script>
+        function addBox() {
+    const box = document.createElement("div");
+
+    box.textContent = "Box";
+
+    document.getElementById("container").appendChild(box);
+
+    message.remove();
+        }
+     
+      function removeBox() {
+      const box1 = document.getElementById("container").lastElementChild;
+
+      box1.remove();
+      }
+
+    </script>
+  
+</body>
+</html>

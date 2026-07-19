@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 2 - Add Student</title>
+</head>
+<body>
+
+    <button onclick="addStudent()">Add Student</button>
+
+    <ul id="students"></ul>
+
+    <script>
+        function addStudent() {
+            const student = document.createElement("li");
+
+            student.textContent = "Juan Dela Cruz";
+
+            document.getElementById("students").appendChild(student);
+        }
+    </script>
+
+</body>
+</html>

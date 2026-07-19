@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lucky Animal Casino</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="loadingScreen" class="loading-screen">
+      <div class="loading-logo">🎰</div>
+      <h2>Lucky Animal Casino</h2>
+      <p>Preparing your premium slot experience...</p>
+      <div class="loading-bar">
+        <div id="loadingBar"></div>
+      </div>
+      <span id="loadingText">Loading lights...</span>
+    </div>
+
+    <div class="casino-bg" aria-hidden="true">
+      <div class="light light-1"></div>
+      <div class="light light-2"></div>
+      <div class="light light-3"></div>
+      <div class="floating-asset coin coin-1">🪙</div>
+      <div class="floating-asset coin coin-2">🪙</div>
+      <div class="floating-asset star star-1">⭐</div>
+      <div class="floating-asset diamond diamond-1">💎</div>
+      <div class="floating-asset clover clover-1">🍀</div>
+      <div class="floating-asset chip chip-1">🎲</div>
+      <div class="floating-asset chip chip-2">🎲</div>
+      <div class="particle-field"></div>
+    </div>
+
+    <div id="ageRestricted" class="age-restricted hidden">This game is for entertainment purposes only.</div>
+
+
+    <div id="gameContent" class="game-content">
+      <div class="page-shell">
+        <header class="top-banner">
+          <div class="banner-copy">
+            <p class="eyebrow">Lucky Animal slot</p>
+            <h1>LUCKY Animal Slot</h1>
+            <p class="banner-subtitle">Realistic reel spins, animals symbols, and big wins.</p>
+          </div>
+
+
+        <div class="account-panel">
+          <div class="avatar" id="avatar">G</div>
+          <div class="account-info">
+            <strong id="profileName">Player</strong>
+            <span id="profileStatus">Play as a guest</span>
+          </div>
+          <div class="auth-actions">
+            <button id="dailyLoginBtn" class="ghost-btn">+100 Daily</button>
+            <button id="wheelBtn" class="ghost-btn">Lucky Wheel</button>
+
+            <button id="muteBtn" class="ghost-btn" aria-label="Toggle sound">🔊</button>
+            <button id="settingsBtn" class="ghost-btn">Settings</button>
+            <button id="helpBtn" class="ghost-btn">Help</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="reward-strip">
+        <span id="rewardText">Daily bonus ready</span>
+        <span id="cooldownText">Next reward available soon</span>
+      </div>
+
+      <div class="game-layout">
+        <main class="game-card">
+          <div class="top-bar">
+            <div>
+              <p class="eyebrow">Mini Project #2</p>
+              <h1>🎰 Lucky Animal Slots</h1>
+            </div>
+          </div>
+
+          <p class="subtitle">Spin the reels, collect coins, and unlock rare jackpots.</p>
+
+          <div class="stats">
+            <div class="stat-card"><span>Coins</span><strong id="coins">3000</strong></div>
+            <div class="stat-card"><span>Bet</span><strong id="betDisplay">10</strong></div>
+            <div class="stat-card"><span>Wins</span><strong id="wins">0</strong></div>
+            <div class="stat-card"><span>Streak</span><strong id="streak">0</strong></div>
+          </div>
+
+          <div class="stats secondary-stats">
+            <div class="stat-card"><span>Jackpot</span><strong id="jackpotValue">30</strong></div>
+            <div class="stat-card"><span>Spins</span><strong id="spinsCount">0</strong></div>
+            <div class="stat-card"><span>Win Rate</span><strong id="winRate">0%</strong></div>
+            <div class="stat-card"><span>Best Win</span><strong id="highestWin">0</strong></div>
+          </div>
+
+
+
+          <div class="controls">
+            <label class="control">
+              <span>Bet Amount</span>
+              <select id="betSelect">
+                <option value="10">10</option>
+                <option value="20">20</option>
+                <option value="30">30</option>
+              </select>
+            </label>
+            <button id="autoBtn" class="secondary">AUTO SPIN</button>
+          </div>
+
+          <section class="reels" aria-label="Slot machine reels">
+            <div class="slot" id="slot1">❔</div>
+            <div class="slot" id="slot2">❔</div>
+            <div class="slot" id="slot3">❔</div>
+          </section>
+
+          <div class="buttons">
+            <button id="spinBtn">SPIN</button>
+            <button id="resetBtn" class="secondary">RESET</button>
+            <button id="bonusBtn" class="bonus-btn">DAILY BONUS</button>
+          </div>
+
+          <p id="bonusMessage" class="bonus-message">Claim your daily bonus!</p>
+          <p id="result" class="result">Good Luck!</p>
+          <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+        </main>
+
+        <aside class="side-panel">
+
+          <section class="panel-card profile-card">
+            <div class="panel-title">Player Profile</div>
+            <div class="profile-row">
+              <div class="avatar large" id="panelAvatar">G</div>
+              <div>
+                <strong id="panelName">Guest Player</strong>
+                <p id="panelRank">Bronze Rank</p>
+              </div>
+            </div>
+            <label class="field">
+              <span>Username</span>
+              <input id="usernameInput" type="text" maxlength="16" />
+            </label>
+            <div class="avatar-picker" id="avatarPicker"></div>
+            <button id="saveProfileBtn" class="full-btn">Save Profile</button>
+            <div class="profile-meta">
+              <span id="joinDate">Joined: --</span>
+              <span id="profileCoins">Coins: 0</span>
+              <span id="profileWins">Wins: 0</span>
+            </div>
+          </section>
+
+
+
+          <section class="panel-card stats-card">
+            <div class="panel-title">Statistics</div>
+            <div id="statsList" class="stats-list"></div>
+          </section>
+
+          <section class="panel-card leaderboard-card">
+            <div class="panel-title">Leaderboard</div>
+            <table>
+              <thead>
+                <tr><th>Player</th><th>Coins</th><th>Wins</th><th>Best</th></tr>
+              </thead>
+              <tbody id="leaderboardBody"></tbody>
+            </table>
+          </section>
+        </aside>
+      </div>
+    </div>
+
+    <div id="ageModal" class="modal" role="dialog" aria-modal="true">
+      <div class="modal-card age-card">
+        <h2>Age Verification</h2>
+        <p>You must be at least 18 years old to play this game.</p>
+        <div class="modal-actions">
+          <button id="ageYesBtn" class="full-btn">I am 18 or older</button>
+          <button id="ageNoBtn" class="secondary full-btn">Exit</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="taskModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <h2 id="taskTitle">Free Coins Challenge</h2>
+        <p id="taskMessage">Complete one quick task to earn free coins.</p>
+        <div id="taskContent" class="task-content"></div>
+        <p id="taskStatus" class="task-status">Ready to play.</p>
+        <button id="taskActionBtn" class="full-btn">Start Task</button>
+      </div>
+    </div>
+
+    <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <h2>How to Play</h2>
+        <ul class="help-list">
+          <li>Spin the reels and match symbols to win coins.</li>
+          <li>Two matching symbols pay 2x your bet. Three matching symbols pay 3x your bet.</li>
+          <li>Use the daily bonus and lucky wheel for extra rewards.</li>
+          <li>If you run out of coins, complete a free coin task to keep playing.</li>
+        </ul>
+        <button id="closeHelpBtn" class="full-btn">Close</button>
+      </div>
+    </div>
+
+
+
+    <div id="wheelModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card wheel-card">
+        <button id="closeWheelBtn" class="modal-close" aria-label="Close">×</button>
+        <h2>Lucky Wheel</h2>
+        <div class="wheel" id="wheelCircle">🎡</div>
+        <button id="spinWheelBtn" class="full-btn">Spin the Wheel</button>
+        <p id="wheelResult" class="wheel-result">Spin once every 24 hours.</p>
+      </div>
+    </div>
+
+    <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <button id="closeSettingsBtn" class="modal-close" aria-label="Close">×</button>
+        <h2>Settings</h2>
+        <label class="field"><span>Theme</span><select id="themeSelect"><option value="classic">Classic</option><option value="neon">Neon</option><option value="royal">Royal</option><option value="light">Light</option></select></label>
+        <label class="field"><span>Sound Volume</span><input id="volumeRange" type="range" min="0" max="1" step="0.1" /></label>
+        <label class="field"><span>Animation Speed</span><input id="animationRange" type="range" min="0.5" max="2" step="0.1" /></label>
+        <button id="soundToggleBtn" class="full-btn">Sound On</button>
+        <button id="resetProgressBtn" class="full-btn secondary">Reset Progress</button>
+        <button id="resetAccountBtn" class="full-btn danger-btn">Reset Account</button>
+        <button id="resetSaveBtn" class="full-btn danger-btn">Reset Save Data</button>
+      </div>
+    </div>
+
+    <div id="modalOverlay" class="modal-overlay hidden"></div>
+lu
+    <script src="script.js"></script>
+
+
+    </div>
+  </body>
+</html>
